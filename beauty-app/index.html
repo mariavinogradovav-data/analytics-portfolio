@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beauty App · Purchase Behaviour Dashboard</title>
+<meta name="description" content="Interactive BI dashboard of in-app purchase behaviour for a fictional European beauty app. Synthetic data, DuckDB-WASM in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<script src="https://cdn.jsdelivr.net/npm/echarts@6.1.0/dist/echarts.min.js"></script>
+</head>
+<body>
+<div id="loader" role="status" aria-live="polite">
+  <div class="ld">
+    <b>Analytics portfolio</b>
+    <h2>Loading the in-browser database…</h2>
+    <div class="bar"><i id="ld-bar"></i></div>
+    <p id="ld-msg">Starting DuckDB-WASM</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <b>Analytics portfolio</b>
+      <h1>Beauty App · Purchase Behaviour</h1>
+      <div class="sub">How users of a European beauty shopping app browse, convert and come back · Jan 2025 – Nov 2026 · 8 markets</div>
+    </div>
+    <div class="top-actions">
+      <a class="icon-btn" href="../" style="text-decoration:none">← All projects</a>
+      <span class="synthetic" title="Every number on this page is synthetic, generated for demonstration purposes. No real company, product or person is represented."><i></i>Synthetic data</span>
+      <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode"></button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+
+  <section class="filters" aria-label="Filters" id="filters">
+    <div class="fgroup"><span class="flabel">Period</span><div class="dd" id="dd-period"></div></div>
+    <div class="fgroup"><span class="flabel">Country</span><div class="dd" id="dd-country"></div></div>
+    <div class="fgroup"><span class="flabel">Platform</span><div class="seg" id="seg-platform"></div></div>
+    <div class="fgroup"><span class="flabel">Channel</span><div class="dd" id="dd-channel"></div></div>
+    <span class="compare-note" id="compare-note"></span>
+    <button class="reset" id="reset-btn">Reset filters</button>
+  </section>
+
+  <div class="layout">
+    <main id="pages"></main>
+    <aside class="insights" aria-label="Insights" aria-live="polite">
+      <div class="ins-head"><h2>Insights</h2><span id="ins-count"></span></div>
+      <div id="ins-list"></div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>All data is synthetic and generated for demonstration purposes. Any resemblance to a real company is coincidental.</span>
+    <span>Built with DuckDB-WASM + Apache ECharts · queries run in your browser</span>
+  </footer>
+</div>
+
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

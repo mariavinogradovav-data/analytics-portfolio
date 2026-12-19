@@ -1,0 +1,110 @@
+=== Integrity ===
+[OK ] sessions without user: 0
+[OK ] events without session: 0
+[OK ] event user != session user: 0
+[OK ] orders without purchase event: 0
+[OK ] purchase events without order: 0
+[OK ] orders without items: 0
+[OK ] items product not in dim: 0
+[OK ] order gross != sum(items): 0
+[OK ] total != gross-discount+shipping: 0
+[OK ] session before install: 0
+[OK ] purchase sessions missing funnel steps: 0
+[OK ] checkout before add_to_cart: 0
+[OK ] users with >1 first order: 0
+[OK ] events after data end: 0
+
+=== Headline ===
+ users  sessions  orders  revenue_eur  aov_eur  buyer_share  orders_per_buyer
+ 22235    468313   44906    1452793.0    34.26        0.418              2.02
+
+=== Session funnel ===
+ sessions  view  cart  checkout  payment  purchase
+   468313 0.873 0.199     0.124    0.107     0.098
+
+=== Monthly revenue (EUR) ===
+m       2025-01  2025-02  2025-03  2025-04  2025-05  2025-06  2025-07  2025-08  2025-09  2025-10  2025-11  2025-12  2026-01  2026-02  2026-03  2026-04  2026-05  2026-06  2026-07  2026-08  2026-09  2026-10  2026-11
+orders     1775     1842     1846     1902     2116     1797     1715     1594     1726     1945     2497     2880     1920     1854     1791     1848     2056     1830     1771     1716     1822     1985     2678
+rev     56865.0  59281.0  58329.0  60344.0  69135.0  59474.0  56437.0  51501.0  53431.0  60933.0  75830.0  97287.0  61719.0  61851.0  57109.0  60579.0  70486.0  58024.0  57911.0  56824.0  58908.0  65647.0  84889.0
+
+=== P1/P2: channels (consented users) ===
+     channel  users  d30_ret  rev_per_user  cpi
+       Email   2503    0.783         42.07 1.53
+  Google Ads   5926    0.686         25.34 7.70
+ Influencers   2560    0.609         19.91 9.21
+        Meta   6018    0.659         21.51 6.68
+     Organic   9598    0.753         32.70  NaN
+    Referral   1815    0.820         53.06 4.10
+      TikTok   6200    0.485         16.28 6.15
+Unattributed  15017    0.670         27.86  NaN
+
+=== P3: AOV by payment method (DE, NL, SE) ===
+payment_method    n   aov
+        Klarna 5356 44.48
+        Wallet 3643 35.54
+         iDEAL 1455 35.41
+          Card 4088 35.23
+        PayPal 2686 34.21
+
+=== P4: PL payment->purchase by week, Feb-Apr 2026 ===
+wk          01-26  02-02  02-09  02-16  02-23  03-02  03-09  03-16  03-23  03-30  04-06  04-13  04-20  04-27
+pay          10.0   76.0   60.0   35.0   52.0   50.0   44.0   70.0   61.0   48.0   60.0   67.0   55.0   21.0
+pay_to_buy    1.0  0.882    0.9  0.886  0.981    0.6  0.545  0.586  0.934  0.917  0.967  0.925  0.927  0.952
+
+=== P5: A/B view->add-to-cart by has_shades ===
+ has_shades ab_variant  views  atc_rate
+      False          A  20604    0.0999
+      False          B  19778    0.1010
+       True          A  15273    0.0861
+       True          B  15217    0.1052
+ab_variant  orders   aov  return_rate
+         A    1400 35.23       0.0471
+         B    1467 33.58       0.0368
+
+=== P6: replenishment: buyers of consumables, came back within cycle+14 vs not ===
+            grp    n
+          never 3046
+within cycle+14 3562
+          later  331
+                                    m     v
+P(order later | not back by cycle+14) 0.098
+    P(order later | back by cycle+14) 0.327
+
+=== P7: gift category share of revenue by month (DE vs ES) ===
+m   2026-01  2026-02  2026-03  2026-04  2026-05  2026-06  2026-07  2026-08  2026-09  2026-10  2026-11
+de    0.167    0.276    0.163    0.184    0.279    0.177    0.144    0.203    0.196    0.157    0.231
+es    0.211    0.302    0.226    0.302    0.249    0.128    0.174     0.19    0.155    0.216     0.25
+
+=== P8: Black Friday cohort vs others (installed Nov) ===
+   bf  users  buyer_rate  repeat_rate_among_buyers
+False   5582       0.467                     0.515
+ True   1235       0.287                     0.345
+
+=== P9: checkout rate by cart value band (EUR) ===
+ band  carts  checkout_rate
+  <10  10741          0.646
+10-18  29148          0.642
+18-25  13692          0.455
+25-35  18205          0.636
+  35+  21545          0.680
+
+=== P10: consent / attribution ===
+platform  consent
+ Android    0.723
+     iOS    0.657
+ platform_reported_paid  app_attributed_paid  unattributed
+                34648.0                26921         16127
+
+Payment mix by country:
+payment_method  BLIK   Card  Klarna  PayPal  Wallet  iDEAL
+country_code                                              
+DE              0.00  0.254   0.307   0.255   0.184  0.000
+ES              0.00  0.509   0.000   0.266   0.225  0.000
+FR              0.00  0.513   0.000   0.230   0.257  0.000
+HU              0.00  0.553   0.000   0.174   0.273  0.000
+IT              0.00  0.433   0.000   0.352   0.216  0.000
+NL              0.00  0.150   0.255   0.000   0.200  0.394
+PL              0.49  0.259   0.000   0.110   0.142  0.000
+SE              0.00  0.293   0.389   0.000   0.318  0.000
+
+ALL INTEGRITY CHECKS PASSED
