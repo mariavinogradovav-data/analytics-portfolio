@@ -33,6 +33,12 @@ h2{font-size:21px;line-height:1.2;font-weight:900;margin:0}
 .foot small{color:var(--ink-3);font-size:12px}
 .open{background:var(--pink);color:#fff;font-weight:700;font-size:14px;border-radius:3px;padding:9px 16px;white-space:nowrap}
 a.card:hover .open{background:#d9425e}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px 32px;flex-wrap:wrap}
+.head-text{flex:1 1 520px}
+a.ext{display:inline-flex;align-items:center;gap:8px;flex:none;margin-top:4px;padding:10px 16px;border:1.5px solid var(--pink);border-radius:3px;background:var(--surface);color:var(--pink);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+a.ext:hover{background:var(--pink);color:#fff}
+a.ext:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+a.ext svg{width:14px;height:14px;flex:none}
 footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:var(--ink-3);font-size:13px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -40,9 +46,12 @@ footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--rule);color:v
 <body>
 <div class="wrap">
   <header>
+    <div class="head-text">
     <b>Analytics portfolio</b>
     <h1>Interactive BI dashboards</h1>
     <p>Four working reports you can click through: filters, drill-downs and comparisons all run in the browser. The two business dashboards use dummy or synthetic data; the Formula 1 and wine reports use real public data.</p>
+    </div>
+    <a class="ext" href="https://public.tableau.com/app/profile/maria.vinogradova/vizzes" target="_blank" rel="noopener" aria-label="Tableau Public portfolio (opens in a new tab)">Tableau Public portfolio<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M5 2h7v7M12 2 4 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   </header>
 
   <main class="grid">
